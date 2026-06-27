@@ -30,12 +30,15 @@ let
     dummy = optionValue [];
   in {
     options = {
+      i18n.imperativeLocale = optionValue false;
+      time.timeZone = optionValue null;
       boot.kernel.sysctl = dummy;
       boot.kernelModules = dummy;
       boot.kernelPackages.kernel.version = optionValue "";
       boot.kernelParams = dummy;
       boot.loader.systemd-boot.bootCounting.enable = optionValue false;
       environment.systemPackages = dummy;
+      environment.variables = dummy;
       networking.dhcpcd.denyInterfaces = dummy;
       networking.hosts = dummy;
       networking.extraHosts = dummy;
@@ -48,7 +51,9 @@ let
         udev = dummy;
         rsyslogd.enable = optionValue false;
         syslog-ng.enable = optionValue false;
+        openssh.enable = optionValue false;
       };
+      system.nixos-init.package = optionValue pkgs.emptyFile;
       system.activationScripts = dummy;
       system.fsPackages = dummy;
       system.nssDatabases = dummy;
